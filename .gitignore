@@ -1,0 +1,10 @@
+# 临时文件
+*.log
+.DS_Store
+Thumbs.db
+
+# 测试文件
+test-*.js
+
+# 本地配置（不要提交凭证）
+.env

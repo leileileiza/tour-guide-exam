@@ -1,0 +1,579 @@
+:root {
+  --primary: #2d7d46;
+  --primary-dark: #1f5e33;
+  --accent: #e8a33d;
+  --bg: #f5f7f6;
+  --card: #ffffff;
+  --text: #2c3e50;
+  --text-light: #7f8c8d;
+  --border: #e0e6e5;
+  --success: #2d7d46;
+  --danger: #d64545;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 强制 hidden 属性生效（覆盖 display:flex 等显式声明） */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  font-size: 16px;
+}
+
+.app-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  padding: 20px 16px;
+  text-align: center;
+  position: relative;
+}
+
+.app-header h1 {
+  font-size: 1.5rem;
+  margin-bottom: 2px;
+}
+
+.app-header .subtitle {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.btn-config {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 12px 40px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 14px;
+  color: var(--primary-dark);
+}
+
+/* ===== 景点选择 ===== */
+.spot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.spot-item {
+  position: relative;
+  padding: 16px 12px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.spot-item:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.spot-item.done {
+  border-color: var(--success);
+  background: #f0f8f2;
+}
+
+.spot-name {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.spot-badge {
+  display: inline-block;
+  margin-top: 4px;
+  background: var(--success);
+  color: #fff;
+  font-size: 0.7rem;
+  border-radius: 10px;
+  padding: 1px 8px;
+}
+
+/* ===== 景点头部 ===== */
+.spot-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.btn-back {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.spot-title {
+  flex: 1;
+}
+
+.spot-title h2 {
+  margin-bottom: 0;
+  font-size: 1.15rem;
+}
+
+.best-score {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+/* ===== 关卡标签 ===== */
+.level-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.level-tab {
+  flex: 1;
+  padding: 12px 8px;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--text);
+  transition: all 0.2s;
+}
+
+.level-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  font-weight: bold;
+}
+
+.level-tab.finished::after {
+  content: " ✓";
+  color: var(--success);
+}
+
+.level-tab.active.finished::after {
+  color: #fff;
+}
+
+.level-intro {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  background: #f8faf9;
+  border-radius: 8px;
+}
+
+/* ===== 第一关：带背 ===== */
+.tts-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.speed-label {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-left: auto;
+}
+
+#tts-rate {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.tts-text {
+  background: #fafbfa;
+  border-radius: 10px;
+  padding: 16px;
+  max-height: 50vh;
+  overflow-y: auto;
+  line-height: 2;
+}
+
+.tts-sentence {
+  display: inline;
+  padding: 2px 0;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.tts-sentence.active {
+  background: #fff3d6;
+  font-weight: bold;
+}
+
+/* ===== 第二关：挖空 ===== */
+.fill-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.fill-sentence {
+  font-size: 1.05rem;
+  line-height: 2;
+}
+
+.fill-input {
+  display: inline-block;
+  width: 120px;
+  padding: 4px 8px;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  font-size: 1rem;
+  text-align: center;
+  background: #fffdf5;
+}
+
+.fill-input.correct {
+  border-color: var(--success);
+  background: #f0f8f2;
+  color: var(--success);
+  font-weight: bold;
+}
+
+.fill-input.wrong {
+  border-color: var(--danger);
+  background: #fdf3f3;
+  color: var(--danger);
+}
+
+.fill-result {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--primary-dark);
+  padding: 10px;
+}
+
+/* ===== 第三关：背诵 ===== */
+.prompt-box {
+  background: #fdf6ec;
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.prompt-box h3 {
+  font-size: 0.85rem;
+  color: #a06a1f;
+  margin-bottom: 4px;
+}
+
+.prompt-box p {
+  font-size: 1rem;
+}
+
+.record-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.btn-record {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  padding: 14px 28px;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 3px 10px rgba(45, 125, 70, 0.3);
+}
+
+.btn-record.recording {
+  background: var(--danger);
+  box-shadow: 0 3px 10px rgba(214, 69, 69, 0.3);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.record-status {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  flex: 1;
+}
+
+.transcript-box,
+.result-box {
+  margin-top: 16px;
+}
+
+.transcript-box h3,
+.result-box h3 {
+  font-size: 1rem;
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+}
+
+.transcript {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 14px;
+  min-height: 60px;
+  font-size: 1rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ===== 结果 ===== */
+.score-display {
+  text-align: center;
+  padding: 16px;
+  background: #f0f8f2;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.score-number {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.score-label {
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+.keypoints-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.keypoint {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.keypoint.hit {
+  background: #f0f8f2;
+  border-color: #b8dcc2;
+}
+
+.keypoint.miss {
+  background: #fdf3f3;
+  border-color: #f0c9c9;
+}
+
+.keypoint-icon {
+  font-size: 1.1rem;
+}
+
+.keypoint-text {
+  flex: 1;
+  font-size: 0.95rem;
+}
+
+.keypoint-hit-detail { font-size: 0.8rem; color: var(--success); }
+.keypoint-miss-detail { font-size: 0.8rem; color: var(--danger); }
+
+/* ===== 按钮 ===== */
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.btn-secondary {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.btn-success {
+  background: var(--success);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.btn-reference {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.reference {
+  background: #fafbfa;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 12px;
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+  line-height: 1.8;
+}
+
+.level-footer {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+/* ===== 配置弹窗 ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+}
+
+.modal-box {
+  background: #fff;
+  border-radius: 14px;
+  padding: 24px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.modal-box h2 {
+  margin-bottom: 6px;
+  color: var(--primary-dark);
+}
+
+.modal-desc {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-bottom: 16px;
+}
+
+.modal-box label {
+  display: block;
+  font-size: 0.85rem;
+  margin: 10px 0 4px;
+  color: var(--text);
+}
+
+.modal-box input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.modal-actions .btn-primary,
+.modal-actions .btn-secondary {
+  flex: 1;
+}
+
+.modal-hint {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-top: 12px;
+  text-align: center;
+}
+
+.app-footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+/* ===== 移动端 ===== */
+@media (max-width: 480px) {
+  .spot-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .app-header h1 { font-size: 1.3rem; }
+
+  .btn-record {
+    padding: 12px 22px;
+    font-size: 0.95rem;
+  }
+
+  .tts-text {
+    max-height: 45vh;
+  }
+}
